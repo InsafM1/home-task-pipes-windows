@@ -88,7 +88,7 @@ int main(int argc, char **argv)
 	si.cb = sizeof(si);
 	PROCESS_INFORMATION pi{};
 
-	if (!CreateProcessA(nullptr, cmd.data(), nullptr, nullptr, TRUE, NORMAL_PRIORITY_CLASS, nullptr, nullptr, &si, &pi))
+	if (!CreateProcessA(nullptr, &cmd[0], nullptr, nullptr, TRUE, NORMAL_PRIORITY_CLASS, nullptr, nullptr, &si, &pi))
 	{
 		std::cerr << "CreateProcess failed: " << GetLastError() << '\n';
 		CloseHandle(read);
